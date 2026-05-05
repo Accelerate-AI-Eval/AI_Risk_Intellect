@@ -1,0 +1,104 @@
+version: '3.9'
+
+services:
+  # PostgreSQL database
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=airisk_db
+      - POSTGRES_USER=airisk
+      - POSTGRES_PASSWORD=airisk_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airisk -d airisk_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Web application service
+  web:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app  # Live code editing for development
+      - ./models:/app/llm_models  # Bind mount for LLM cache (visible in workspace)
+      - ./logs:/app/logs  # Bind mount for logs (visible in workspace)
+    environment:
+      - DATABASE_URL=postgresql://airisk:airisk_dev@db:5432/airisk_db
+      - MODEL_CACHE_DIR=/app/llm_models
+      - PYTHONPATH=/app
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:8000
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Worker service for processing ingest jobs
+  worker:
+    build: .
+    command: sh -c "python app/preload_model.py && python app/workers/worker_service.py"
+    volumes:
+      - ./:/app  # Live code editing for development
+      - ./models:/app/llm_models  # Bind mount for LLM cache (visible in workspace)
+      - ./logs:/app/logs  # Bind mount for logs (visible in workspace)
+      - ~/.aws:/root/.aws:ro  # Mount AWS credentials (read-only)
+    environment:
+      - DATABASE_URL=postgresql://airisk:airisk_dev@db:5432/airisk_db
+      - MODEL_CACHE_DIR=/app/llm_models
+      - PYTHONPATH=/app
+      - FORCE_CPU=true  # Force CPU mode to reduce memory usage
+      - USE_SAGEMAKER=${USE_SAGEMAKER:-false}
+      - SAGEMAKER_ENDPOINT_NAME=${SAGEMAKER_ENDPOINT_NAME:-}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 12G
+        reservations:
+          memory: 6G
+    shm_size: 2g
+    init: true
+    stop_grace_period: 30s
+
+  # Discovery service for RSS feed monitoring
+  discovery:
+    build: .
+    command: python app/workers/discovery_service.py
+    volumes:
+      - ./:/app  # Live code editing for development
+      - ./models:/app/llm_models  # Bind mount for LLM cache (visible in workspace)
+      - ./logs:/app/logs  # Bind mount for logs (visible in workspace)
+    environment:
+      - DATABASE_URL=postgresql://airisk:airisk_dev@db:5432/airisk_db
+      - MODEL_CACHE_DIR=/app/llm_models
+      - PYTHONPATH=/app
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+
+volumes:
+  pgdata:
+    driver: local
+
+networks:
+  default:
+    name: airisk_network

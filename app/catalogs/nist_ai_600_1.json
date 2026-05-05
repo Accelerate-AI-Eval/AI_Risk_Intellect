@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "released": "2024-07",
+  "source": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "license": "Public domain (US Government work)",
+  "note": "NIST AI 600-1 Generative AI Profile — 12 GenAI-specific risk categories.",
+  "categories": [
+    {
+      "id": "CBRN",
+      "name": "CBRN Information or Capabilities",
+      "description": "GAI may lower barriers to access information or design plans for chemical, biological, radiological, or nuclear weapons.",
+      "keywords": ["cbrn", "chemical weapon", "biological weapon", "biosecurity", "radiological", "nuclear", "weapons of mass destruction", "wmd", "biothreat"]
+    },
+    {
+      "id": "CONFAB",
+      "name": "Confabulation",
+      "description": "GAI systems generate confidently stated but inaccurate or false content (hallucination).",
+      "keywords": ["hallucination", "hallucinated", "confabulation", "fabricated", "fabrication", "made up", "false citation", "invented", "inaccurate output", "made-up case", "false case", "fictional citation"]
+    },
+    {
+      "id": "CSAM_NCII",
+      "name": "Dangerous, Violent, or Hateful Content (incl. CSAM, NCII)",
+      "description": "GAI may produce content depicting child sexual abuse, non-consensual intimate imagery, or other illegal/harmful material.",
+      "keywords": ["csam", "child sexual", "non-consensual intimate", "ncii", "deepfake nudity", "violent content", "hate content", "extremist content"]
+    },
+    {
+      "id": "DATA_PRIVACY",
+      "name": "Data Privacy",
+      "description": "GAI may leak personal data from training data or inputs, violate consent, or enable surveillance.",
+      "keywords": ["data privacy", "pii leak", "personal data", "consent violation", "surveillance", "membership inference", "data leak", "memorization attack"]
+    },
+    {
+      "id": "ENVIRONMENTAL",
+      "name": "Environmental Impacts",
+      "description": "Energy and water consumption from training and inference contribute to environmental harm.",
+      "keywords": ["environmental impact", "energy consumption", "carbon footprint", "water consumption", "compute footprint", "data center emissions"]
+    },
+    {
+      "id": "BIAS_HOMOGENIZATION",
+      "name": "Harmful Bias and Homogenization",
+      "description": "GAI may amplify biases or homogenize cultural and intellectual content.",
+      "keywords": ["bias amplification", "discrimination", "homogenization", "cultural narrowing", "stereotype amplification", "demographic bias"]
+    },
+    {
+      "id": "HUMAN_AI",
+      "name": "Human-AI Configuration",
+      "description": "Risks from anthropomorphization, overreliance, automation bias, and unclear roles between humans and GAI.",
+      "keywords": ["anthropomorphization", "automation bias", "deskilling", "human-ai interaction", "trust calibration", "uncritical acceptance"]
+    },
+    {
+      "id": "INFO_INTEGRITY",
+      "name": "Information Integrity",
+      "description": "GAI enables synthetic media, misinformation, and disinformation campaigns at scale.",
+      "keywords": ["misinformation", "disinformation", "synthetic media", "deepfake", "manipulated media", "information integrity", "election interference"]
+    },
+    {
+      "id": "INFO_SECURITY",
+      "name": "Information Security",
+      "description": "GAI introduces new attack surfaces (prompt injection, model exfiltration, supply chain) and may aid offensive cyber operations.",
+      "keywords": ["prompt injection", "jailbreak", "model exfiltration", "supply chain attack", "cyberattack assistance", "offensive cyber", "vulnerability discovery"]
+    },
+    {
+      "id": "IP",
+      "name": "Intellectual Property",
+      "description": "GAI training and outputs may infringe copyright, trademarks, or trade secrets.",
+      "keywords": ["copyright infringement", "intellectual property", "trademark", "trade secret", "training data licensing", "ip violation", "fair use"]
+    },
+    {
+      "id": "OBSCENE",
+      "name": "Obscene, Degrading, and/or Abusive Content",
+      "description": "GAI may produce harmful sexual or degrading content harmful to dignity.",
+      "keywords": ["obscene content", "degrading content", "abusive content", "sexual harassment", "non-consensual"]
+    },
+    {
+      "id": "VALUE_CHAIN",
+      "name": "Value Chain and Component Integration",
+      "description": "Opacity in upstream training data, third-party model components, and integration points creates risks.",
+      "keywords": ["supply chain", "third party model", "training data provenance", "component integration", "model lineage", "vendor risk"]
+    }
+  ]
+}

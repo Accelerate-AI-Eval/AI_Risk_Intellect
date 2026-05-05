@@ -1,0 +1,41 @@
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">{{ extraction.risk_title or "Untitled Risk" }}</h5>
+        
+        <div class="categorization mb-2">
+            <span class="badge bg-primary">{{ extraction.primary_risk or "Unknown" }}</span>
+            <span class="badge bg-secondary">{{ extraction.secondary_risks or "Unknown" }}</span>
+            <span class="badge bg-info">{{ extraction.domains or "Unknown Industry" }}</span>
+        </div>
+
+        <p class="card-text">
+            <strong>Intent:</strong> {{ extraction.intent or "Unknown" }} |
+            <strong>Accuracy:</strong> {{ "%.0f"|format((extraction.technical_accuracy_score or 0.5) * 100) }}%
+        </p>
+
+        <p class="card-text text-muted" style="font-size: 0.9rem;">
+            {{ (extraction.description or "No description available")[:150] }}{% if extraction.description and extraction.description|length > 150 %}...{% endif %}
+        </p>
+
+        <p class="card-text text-muted">
+            <small>{{ extraction.created_at.strftime('%Y-%m-%d %H:%M') if extraction.created_at else '' }}</small>
+        </p>
+
+        <a href="/dashboard/risks/{{ extraction.id }}" class="btn btn-primary btn-sm">View Risk</a>
+        <a href="/dashboard/articles/{{ extraction.article.id }}" class="btn btn-outline-secondary btn-sm">Open Article</a>
+    </div>
+</div>
+
+<style>
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    margin-right: 4px;
+}
+.bg-primary { background-color: #2196f3; color: white; }
+.bg-secondary { background-color: #9c27b0; color: white; }
+.bg-info { background-color: #4caf50; color: white; }
+.categorization { margin: 8px 0; }
+</style>

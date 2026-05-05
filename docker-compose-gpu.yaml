@@ -1,0 +1,15 @@
+# GPU override for local development with NVIDIA GPU support.
+# Usage: docker compose -f docker-compose-local.yaml -f docker-compose-gpu.yaml up
+version: '3.9'
+
+services:
+  worker:
+    environment:
+      - FORCE_CPU=false
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

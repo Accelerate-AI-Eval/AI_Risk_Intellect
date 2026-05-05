@@ -1,0 +1,28 @@
+# Seed sources (edit/expand). Favor RSS/APIs and sites that allow crawling.
+news:
+  # - name: OpenAI Blog
+  #   type: rss
+  #   url: https://openai.com/blog/rss.xml
+  - name: Google DeepMind Blog
+    type: rss
+    url: https://deepmind.google/blog/rss.xml
+  - name: MIT Technology Review AI
+    type: rss
+    url: https://www.technologyreview.com/feed/
+  - name: AI News
+    type: rss
+    url: https://artificialintelligence-news.com/feed/
+research:
+  - name: arXiv cs.AI
+    type: rss
+    url: https://export.arxiv.org/rss/cs.AI
+  - name: arXiv stat.ML
+    type: rss
+    url: https://export.arxiv.org/rss/stat.ML
+standards_kb:
+  - framework: NIST AI RMF
+    notes: Add controls with ids and descriptions
+  - framework: ISO/IEC 23894
+    notes: Add relevant controls
+  - framework: OWASP LLM Top 10
+    notes: Seed items like prompt injection mitigations

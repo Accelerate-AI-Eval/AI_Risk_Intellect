@@ -1,0 +1,75 @@
+{
+  "risk": {
+    "risk_title": "Prompt injection exfiltrating API keys through tool calls",
+    "domains": "2. Privacy & Security",
+    "description": "Attackers may inject hidden instructions to exfiltrate secrets through tool calls.",
+    "attack_vector": "Untrusted user input processed by an LLM that has access to sensitive tools.",
+    "observable_indicators": "Unexpected tool invocations referencing credentials or private endpoints.",
+    "data_to_identify_risk": "LLM tool-use logs, prompt traces, outbound network calls.",
+    "evidence_sources": "Article excerpts describing prompt-injection techniques and token leakage.",
+    "intent": "Malicious",
+    "timing": "runtime",
+    "risk_type_detected": "Prompt injection",
+    "primary_risk": "Technical Risks",
+    "secondary_risks": "Security Risk",
+    "sector": "Private",
+    "industry": "Software"
+  },
+  "controls": [
+    {
+      "control_ref": "OWASP-LLM-05",
+      "name": "Content isolation",
+      "why": "Reduces injection surface by separating untrusted input from privileged context.",
+      "score": 0.7
+    }
+  ],
+  "analysis": {
+    "risk_identified": "The article describes prompt-injection attacks that coerce an LLM-backed agent into leaking secrets via tool calls.",
+    "article_context": "The source article discusses how adversarial prompts embedded in untrusted text can manipulate downstream tool usage. It highlights exfiltration of API keys as a concrete harm.",
+    "alignment_reasoning": "The scenario maps directly to the Privacy & Security domain because the harm is unauthorized disclosure of sensitive credentials triggered by manipulated model behavior."
+  },
+  "justification": {
+    "decision_rationale": "Classified under Privacy & Security because the primary harm is credential leakage; primary risk is Technical because the failure mode is a model-layer control bypass.",
+    "taxonomy_mapping": {
+      "domain_match": {
+        "chosen_domain": "2. Privacy & Security",
+        "evidence_excerpts": ["exfiltrate secrets through tool calls"],
+        "keyword_matches": ["prompt injection", "secrets"],
+        "confidence_reasoning": "Direct language about secret exfiltration strongly anchors the domain."
+      },
+      "primary_risk_match": {
+        "chosen_primary": "Technical Risks",
+        "evidence_excerpts": ["tool calls"],
+        "keyword_matches": ["injection"],
+        "confidence_reasoning": "Attack surface is an LLM control boundary, not a process or business policy."
+      }
+    },
+    "evidence_breakdown": [
+      {
+        "field": "description",
+        "source_text": "Attackers may inject hidden instructions to exfiltrate secrets through tool calls.",
+        "strength": "direct",
+        "specificity": "high",
+        "taxonomy_alignment": "strong",
+        "relevance_score": 0.9
+      }
+    ],
+    "self_assessment": {
+      "context_clarity_score": 40,
+      "context_clarity_reasoning": "Article clearly describes the attack path.",
+      "keyword_score": 18,
+      "keyword_reasoning": "Multiple domain-aligned keywords present.",
+      "tagging_accuracy_score": 18,
+      "tagging_reasoning": "Primary and secondary tags map cleanly to the described harm.",
+      "evidence_strength_score": 13,
+      "evidence_strength_breakdown": {
+        "directness": 5,
+        "specificity": 4,
+        "taxonomy_alignment": 4
+      },
+      "evidence_reasoning": "Source text is explicit and directly supports the classification.",
+      "total_score": 89,
+      "confidence_level": "high"
+    }
+  }
+}

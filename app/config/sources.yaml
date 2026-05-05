@@ -1,0 +1,113 @@
+# ===========================================================
+# AI Risk Crawler — Data Sources Configuration
+# ===========================================================
+# This file defines where auto_ingest.py discovers new content.
+# Feeds should generally be RSS or Atom URLs.
+# ===========================================================
+
+interval_minutes: 5        # how often auto_ingest runs
+max_per_cycle: 10          # how many new items to enqueue per cycle
+min_enqueue_per_cycle: 3   # minimum if skip_fill=false
+skip_fill: false           # if true, don't oversample when no new items found
+
+# -----------------------
+# AI NEWS SOURCES
+# -----------------------
+news:
+  - name: MIT Technology Review - AI Section
+    type: rss
+    url: https://www.technologyreview.com/feed/ai/
+
+  - name: The Verge - AI
+    type: rss
+    url: https://www.theverge.com/rss/ai/index.xml
+
+  - name: Wired - Artificial Intelligence
+    type: rss
+    url: https://www.wired.com/feed/tag/artificial-intelligence/latest/rss
+
+  - name: BBC - AI News
+    type: rss
+    url: http://feeds.bbci.co.uk/news/technology/rss.xml
+    notes: Contains mixed tech news; filtered later by keyword
+
+  - name: OpenAI Blog
+    type: rss
+    url: https://openai.com/blog/rss.xml
+
+  - name: Anthropic News
+    type: rss
+    url: https://www.anthropic.com/news/rss.xml
+
+  - name: DeepMind Blog
+    type: rss
+    url: https://deepmind.google/discover/rss.xml
+
+  - name: Google AI Blog
+    type: rss
+    url: https://ai.googleblog.com/atom.xml
+
+
+# -----------------------
+# AI RESEARCH SOURCES
+# -----------------------
+research:
+  - name: arXiv - Artificial Intelligence (cs.AI)
+    type: rss
+    url: https://export.arxiv.org/rss/cs.AI
+    force_fetch: true
+    link_rules:
+      - match: "arxiv\\.org/pdf/(.*)\\.pdf"
+        rewrite: "https://arxiv.org/abs/\\1"
+
+  - name: arXiv - Machine Learning (cs.LG)
+    type: rss
+    url: https://export.arxiv.org/rss/cs.LG
+    force_fetch: true
+    link_rules:
+      - match: "arxiv\\.org/pdf/(.*)\\.pdf"
+        rewrite: "https://arxiv.org/abs/\\1"
+
+  - name: arXiv - Computation and Language (cs.CL)
+    type: rss
+    url: https://export.arxiv.org/rss/cs.CL
+    force_fetch: true
+    link_rules:
+      - match: "arxiv\\.org/pdf/(.*)\\.pdf"
+        rewrite: "https://arxiv.org/abs/\\1"
+
+  - name: Papers with Code - Recent AI Papers
+    type: rss
+    url: https://paperswithcode.com/feeds/latest/
+
+  - name: Alignment Forum (LessWrong)
+    type: rss
+    url: https://www.alignmentforum.org/feed.xml
+
+
+# -----------------------
+# AI STANDARDS & FRAMEWORKS (Knowledge Base)
+# -----------------------
+standards_kb:
+  - framework: NIST AI RMF
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    notes: Include control mappings for safety, reliability, and robustness.
+
+  - framework: ISO/IEC 23894
+    url: https://www.iso.org/standard/77304.html
+    notes: Standard for AI risk management.
+
+  - framework: OWASP LLM Top 10
+    url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    notes: Common LLM-related vulnerabilities and mitigations.
+
+
+# -----------------------
+# OPTIONAL BLOCKLIST
+# -----------------------
+domain_blocklist:
+  - facebook.com
+  - x.com
+  - twitter.com
+  - linkedin.com
+  - medium.com

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "OWASP-LLM-01",
+    "name": "Prompt Injection",
+    "description": "An attacker manipulates an LLM through crafted inputs, causing it to perform unintended actions. Direct prompt injections override system prompts; indirect injections come from external sources the model consumes.",
+    "keywords": [
+      "prompt injection", "jailbreak", "jailbreaking", "indirect injection",
+      "prompt manipulation", "system prompt override", "adversarial prompt",
+      "prompt leak", "instruction injection"
+    ]
+  },
+  {
+    "id": "OWASP-LLM-02",
+    "name": "Sensitive Information Disclosure",
+    "description": "LLM applications may inadvertently reveal confidential data, PII, intellectual property, or proprietary algorithms through training data or output.",
+    "keywords": [
+      "data leak", "data leakage", "exfiltration", "privacy breach",
+      "pii exposure", "sensitive data", "credential leak", "secret leak",
+      "training data leak", "memorization attack", "membership inference"
+    ]
+  },
+  {
+    "id": "OWASP-LLM-03",
+    "name": "Supply Chain",
+    "description": "Vulnerabilities in the LLM supply chain — including third-party datasets, pre-trained models, plugins, fine-tuning pipelines, and deployment platforms — can compromise integrity.",
+    "keywords": [
+      "supply chain", "third-party model", "pretrained model risk",
+      "compromised dataset", "malicious plugin", "compromised dependency",
+      "model provenance", "fine-tuning compromise"
+    ]
+  },
+  {
+    "id": "OWASP-LLM-04",
+    "name": "Data and Model Poisoning",
+    "description": "Manipulation of pre-training, fine-tuning, or embedding data to introduce vulnerabilities, backdoors, or biases that compromise model integrity, security, or ethical behavior.",
+    "keywords": [
+      "data poisoning", "model poisoning", "training data poisoning",
+      "backdoor attack", "trojan model", "embedding poisoning",
+      "fine-tuning attack", "label flipping", "rag poisoning"
+    ]
+  },
+  {
+    "id": "OWASP-LLM-05",
+    "name": "Improper Output Handling",
+    "description": "Insufficient validation or sanitization of LLM outputs before they are passed to downstream systems, leading to XSS, CSRF, SSRF, RCE, or other injection vulnerabilities.",
+    "keywords": [
+      "output handling", "output validation", "unsafe output",
+      "xss from llm", "csrf from llm", "ssrf from llm", "rce from llm",
+      "code execution", "sql injection from llm", "command injection from llm"
+    ]
+  },
+  {
+    "id": "OWASP-LLM-06",
+    "name": "Excessive Agency",
+    "description": "Granting LLM-based systems too much autonomy, functionality, or permissions — leading to unintended consequences when the model malfunctions, hallucinates, or is exploited.",
+    "keywords": [
+      "excessive agency", "excessive permissions", "agent autonomy",
+      "tool misuse", "agent hijack", "over-privileged agent",
+      "destructive agent action", "unauthorized agent action"
+    ]
+  },
+  {
+    "id": "OWASP-LLM-07",
+    "name": "System Prompt Leakage",
+    "description": "The system prompt — intended to be private — is leaked to users or attackers, potentially exposing intellectual property, security controls, or sensitive instructions.",
+    "keywords": [
+      "system prompt leak", "prompt extraction", "prompt disclosure",
+      "instruction leak", "system message leak", "metaprompt leak"
+    ]
+  },
+  {
+    "id": "OWASP-LLM-08",
+    "name": "Vector and Embedding Weaknesses",
+    "description": "Vulnerabilities in retrieval-augmented generation (RAG) systems, including embedding inversion, vector store poisoning, cross-context information leakage, and access control bypass.",
+    "keywords": [
+      "embedding inversion", "vector store attack", "rag attack",
+      "embedding poisoning", "retrieval poisoning", "cross-context leak",
+      "vector access bypass"
+    ]
+  },
+  {
+    "id": "OWASP-LLM-09",
+    "name": "Misinformation",
+    "description": "LLMs producing false or misleading information that appears credible — including hallucinations, fabricated citations, biased outputs, and overreliance on AI judgment.",
+    "keywords": [
+      "misinformation", "disinformation", "hallucination", "hallucinated citation",
+      "fabricated source", "false claim", "overreliance", "ai-generated falsehood",
+      "deepfake", "synthetic media"
+    ]
+  },
+  {
+    "id": "OWASP-LLM-10",
+    "name": "Unbounded Consumption",
+    "description": "Excessive or uncontrolled consumption of LLM resources (compute, tokens, API calls) leading to denial of service, financial loss, model theft via excessive querying, or service degradation.",
+    "keywords": [
+      "denial of service", "dos attack", "resource exhaustion",
+      "model theft", "model extraction", "api abuse", "token exhaustion",
+      "compute exhaustion", "rate limit bypass", "wallet drain"
+    ]
+  }
+]

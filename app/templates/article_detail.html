@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+
+    <div class="mb-3">
+        <a href="/articles" class="btn btn-secondary btn-sm">← Back to Articles</a>
+    </div>
+
+    <h2>{{ article.title }}</h2>
+    <p><strong>URL:</strong> <a href="{{ article.url }}" target="_blank">{{ article.url }}</a></p>
+    <p><strong>Created:</strong> {{ article.created_at }}</p>
+
+    {% if article.extractions %}
+        <h3>Risk Extractions</h3>
+        <ul class="list-group">
+        {% for extraction in article.extractions %}
+            <li class="list-group-item">
+                <a href="/dashboard/risks/{{ extraction.id }}">
+                    <strong>{{ extraction.risk_title or "Untitled Risk" }}</strong>
+                </a>
+                <br>
+                <small>
+                    <span class="badge bg-primary">{{ extraction.primary_risk or "Unknown" }}</span>
+                    <span class="badge bg-secondary">{{ extraction.secondary_risks or "Unknown" }}</span>
+                    <span class="badge bg-info">{{ extraction.domains or "Unknown Industry" }}</span>
+                </small>
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    <hr>
+
+    <h3>Article Content</h3>
+    <pre style="white-space: pre-wrap;">{{ article.raw_text }}</pre>
+</div>
+
+<style>
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    margin-right: 4px;
+}
+.bg-primary { background-color: #2196f3; color: white; }
+.bg-secondary { background-color: #9c27b0; color: white; }
+.bg-info { background-color: #4caf50; color: white; }
+</style>
+{% endblock %}

@@ -1,0 +1,149 @@
+# Git and version control
+.git
+.gitignore
+.gitattributes
+
+# Docker files (don't include in image)
+Dockerfile*
+docker-compose*.yml
+docker-compose*.yaml
+.dockerignore
+
+# Environment files (use AWS Secrets Manager instead)
+.env*
+!.env.example
+
+# Local development files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.venv/
+venv/
+ENV/
+env/
+
+# Local databases (use RDS instead)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+airisk.db*
+old-airisk.db
+
+# Logs (use CloudWatch instead)
+*.log
+logs/
+risk_quality.log
+
+# Local data and exports (use S3 instead)
+data/
+exports/
+*.csv
+*.xlsx
+*.json.bak
+
+# Model cache (will be downloaded in container)
+models/
+*.bin
+*.safetensors
+pytorch_model.bin
+
+# Testing and coverage
+.coverage
+.pytest_cache/
+.tox/
+.nox/
+htmlcov/
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Local configuration
+config/local/
+*.local
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# AWS and deployment files (keep local only)
+deploy-*.sh
+.aws/
+terraform/
+cloudformation/
+infra/
+
+# Tests (not needed in production image)
+tests/
+
+# AWS credentials management script
+switch-aws-creds.sh
+
+# Legacy and backup files
+*_legacy.zip
+*.bak
+*.backup
+*.old
+
+# Large files that shouldn't be in container
+*.zip
+*.tar.gz
+*.rar
+
+# IDE and editor files
+*.sublime-project
+*.sublime-workspace
+.vscode/settings.json
+.vscode/launch.json
+
+# Node.js (if any frontend assets)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+tmp/
+temp/
+.tmp/

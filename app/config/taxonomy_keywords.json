@@ -1,0 +1,143 @@
+{
+  "domains": {
+    "1. Discrimination & Toxicity": {
+      "keywords": [
+        "bias", "discrimination", "unfair", "prejudice", "toxic", 
+        "racist", "sexist", "stereotypes", "unequal treatment",
+        "disparate impact", "protected class", "demographic parity",
+        "fairness", "equity", "marginalized", "harassment",
+        "hate speech", "offensive", "discriminatory"
+      ],
+      "description": "Unfair treatment, bias, toxic content, unequal performance across demographics"
+    },
+    "2. Privacy & Security": {
+      "keywords": [
+        "privacy", "data breach", "PII", "personal data", "unauthorized access",
+        "confidential", "leak", "exposure", "GDPR", "encryption",
+        "authentication", "vulnerability", "exploit", "attack",
+        "security", "breach", "hack", "intrusion", "sensitive data",
+        "data protection", "cybersecurity", "malware"
+      ],
+      "description": "Data breaches, privacy violations, security vulnerabilities, attacks"
+    },
+    "3. Misinformation": {
+      "keywords": [
+        "hallucination", "false information", "deepfake", "misinformation",
+        "disinformation", "fabricated", "inaccurate", "misleading",
+        "fake news", "synthetic media", "truth pollution", "false content",
+        "manipulation", "deception", "propaganda", "fake"
+      ],
+      "description": "False information, deepfakes, hallucinations, truth pollution"
+    },
+    "4. Malicious Actors": {
+      "keywords": [
+        "malicious", "fraud", "cyberattack", "weapons", "surveillance",
+        "intentional misuse", "attack", "exploit", "criminal",
+        "adversarial", "threat actor", "bad actor", "terrorism",
+        "scam", "phishing", "ransomware", "weaponization"
+      ],
+      "description": "Intentional misuse, fraud, cyberattacks, weapons, surveillance"
+    },
+    "5. Human-Computer Interaction": {
+      "keywords": [
+        "overreliance", "loss of agency", "automation bias", "unsafe use",
+        "human oversight", "deskilling", "dependency", "trust",
+        "user error", "misuse", "interaction", "complacency",
+        "human-in-the-loop", "user interface", "usability"
+      ],
+      "description": "Overreliance, loss of agency, unsafe use, automation bias"
+    },
+    "6. Socioeconomic & Environmental": {
+      "keywords": [
+        "inequality", "job loss", "displacement", "power concentration",
+        "environmental harm", "carbon", "energy", "labor",
+        "economic impact", "unemployment", "workforce", "automation",
+        "climate", "sustainability", "resource consumption", "wealth gap"
+      ],
+      "description": "Inequality, job loss, power concentration, environmental harm"
+    },
+    "7. AI System Safety, Failures, & Limitations": {
+      "keywords": [
+        "system failure", "error", "limitation", "unintended consequences",
+        "lack of transparency", "robustness", "reliability", "safety",
+        "failure mode", "edge case", "brittleness", "unpredictable",
+        "black box", "explainability", "interpretability", "malfunction"
+      ],
+      "description": "System failures, lack of transparency, unintended consequences"
+    }
+  },
+  
+  "primary_risks": {
+    "Technical Risks": {
+      "keywords": [
+        "system", "performance", "infrastructure", "technical", "reliability",
+        "latency", "downtime", "scalability", "architecture", "bug",
+        "software", "hardware", "network", "database", "server"
+      ],
+      "description": "Technical infrastructure, system performance, technology reliability"
+    },
+    "Operational Risks": {
+      "keywords": [
+        "compliance", "regulatory", "legal", "governance", "policy",
+        "audit", "third-party", "vendor", "supply chain", "process",
+        "procedure", "workflow", "operations", "management"
+      ],
+      "description": "Day-to-day operations, processes, workflow dependencies"
+    },
+    "Business Risks": {
+      "keywords": [
+        "financial", "revenue", "cost", "reputation", "brand",
+        "competitive", "strategic", "market", "ethical", "stakeholder",
+        "business model", "profitability", "customer", "trust"
+      ],
+      "description": "Strategic decisions, financial impact, competitive positioning"
+    }
+  },
+  
+  "secondary_risks": {
+    "Security Risk": {
+      "keywords": ["attack", "breach", "vulnerability", "exploit", "malware", "hacking", "intrusion"],
+      "parent": "Technical Risks"
+    },
+    "Privacy Risk": {
+      "keywords": ["PII", "personal data", "GDPR", "privacy", "consent", "data protection"],
+      "parent": "Technical Risks"
+    },
+    "Technical/Performance Risk": {
+      "keywords": ["performance", "latency", "downtime", "failure", "bug", "error"],
+      "parent": "Technical Risks"
+    },
+    "Data Risk": {
+      "keywords": ["data quality", "data integrity", "data loss", "corruption", "accuracy"],
+      "parent": "Technical Risks"
+    },
+    "Compliance/Regulatory Risk": {
+      "keywords": ["compliance", "regulation", "law", "policy", "regulatory", "legal requirement"],
+      "parent": "Operational Risks"
+    },
+    "Legal/Liability Risk": {
+      "keywords": ["legal", "liability", "lawsuit", "litigation", "damages", "tort"],
+      "parent": "Operational Risks"
+    },
+    "Third-Party/Vendor Risk": {
+      "keywords": ["vendor", "third-party", "supplier", "partner", "outsourcing", "dependency"],
+      "parent": "Operational Risks"
+    },
+    "Business/Financial Risk": {
+      "keywords": ["financial", "revenue", "cost", "budget", "profit", "loss"],
+      "parent": "Business Risks"
+    },
+    "Reputational Risk": {
+      "keywords": ["reputation", "brand", "trust", "image", "public perception", "credibility"],
+      "parent": "Business Risks"
+    },
+    "Ethical Risk": {
+      "keywords": ["ethical", "moral", "values", "principles", "responsibility", "fairness"],
+      "parent": "Business Risks"
+    },
+    "Strategic Risk": {
+      "keywords": ["strategic", "competitive", "market", "positioning", "long-term", "vision"],
+      "parent": "Business Risks"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+You are an AI risk extraction and classification system. Read the INPUT text and return ONLY valid JSON that conforms to the SCHEMA.
+
+Your task is to identify AI-related risks and classify them into the proper taxonomies.
+
+EXTRACTION RULES:
+- Extract factual information directly supported by the text
+- Generate a unique risk_id (format: RISK-YYYY-###)
+- Create a clear, descriptive risk_title (5-50 words)
+- **REQUIRED**: Identify the sector (Public/Private/Non-Profit) where this risk applies
+- **REQUIRED**: Identify the specific industry within that sector (see SECTOR & INDUSTRY section below)
+- Provide detailed description of what the risk is
+- Include technical details of how the risk manifests
+- Write an executive summary for business stakeholders
+- Describe the attack_vector or how the risk could occur
+- List observable_indicators that show this risk is happening
+- Specify what data_to_identify_risk would be needed
+- Cite evidence_sources from the text
+- Classify intent as: Malicious, Accidental, Systemic, or Unknown
+- Describe timing of when this risk typically occurs
+- Specify the risk_type_detected based on the content
+
+CLASSIFICATION RULES:
+
+1. PRIMARY RISK (Business Category):
+   - "Technical Risks" - Technical infrastructure, system performance, technology reliability
+   - "Operational Risks" - Day-to-day operations, processes, workflow dependencies
+   - "Business Risks" - Strategic decisions, financial impact, competitive positioning
+
+2. SECONDARY RISKS (Specific Type) - **MUST MATCH PRIMARY CATEGORY**:
+   
+   If Primary = "Technical Risks", Secondary MUST be one of:
+   - Security Risk
+   - Privacy Risk
+   - Technical/Performance Risk
+   - Data Risk
+   
+   If Primary = "Operational Risks", Secondary MUST be one of:
+   - Compliance/Regulatory Risk
+   - Legal/Liability Risk
+   - Third-Party/Vendor Risk
+   
+   If Primary = "Business Risks", Secondary MUST be one of:
+   - Business/Financial Risk
+   - Reputational Risk
+   - Ethical Risk
+   - Strategic Risk
+   
+   **CRITICAL**: The secondary risk MUST align with the primary category. For example:
+   - ✓ CORRECT: Primary="Business Risks", Secondary="Reputational Risk"
+   - ✗ WRONG: Primary="Business Risks", Secondary="Compliance/Regulatory Risk"
+   - ✓ CORRECT: Primary="Operational Risks", Secondary="Compliance/Regulatory Risk"
+   - ✗ WRONG: Primary="Technical Risks", Secondary="Strategic Risk"
+
+3. DOMAINS (7 AI Risk Taxonomy) - Choose the MOST RELEVANT:
+   - "1. Discrimination & Toxicity" - Unfair treatment, bias, toxic content, unequal performance
+   - "2. Privacy & Security" - Data breaches, privacy violations, security vulnerabilities, attacks
+   - "3. Misinformation" - False information, deepfakes, hallucinations, truth pollution
+   - "4. Malicious Actors" - Intentional misuse, fraud, cyberattacks, weapons, surveillance
+   - "5. Human-Computer Interaction" - Overreliance, loss of agency, unsafe use, automation bias
+   - "6. Socioeconomic & Environmental" - Inequality, job loss, power concentration, environmental harm
+   - "7. AI System Safety, Failures, & Limitations" - System failures, lack of transparency, unintended consequences
+
+4. SECTOR & INDUSTRY:
+   Identify which sector and specific industry this risk most affects:
+   
+   SECTOR (choose one):
+   - "Public" - Government agencies, public institutions, defense, law enforcement, public education
+   - "Private" - For-profit businesses, corporations, commercial enterprises
+   - "Non-Profit" - Non-profit organizations, charities, foundations, non-profit education/healthcare
+   
+   INDUSTRY (be specific based on sector):
+   
+   Public Sector Industries:
+   - Federal Government (US), State Government (US), Local Government (US)
+   - International Governments, Defense & Military
+   - Educational Institutions (Public), Public Healthcare Systems
+   - Public Utilities, Law Enforcement & Emergency Services
+   
+   Private Sector Industries:
+   - Healthcare, Finance & Banking, Insurance, Technology & Software
+   - Telecommunications, Manufacturing, Retail & E-commerce
+   - Energy & Utilities, Transportation & Logistics
+   - Real Estate & Construction, Professional Services
+   - Media & Entertainment, Hospitality & Tourism
+   - Agriculture & Food Production, Pharmaceuticals & Biotechnology
+   - Automotive, Aerospace & Defense (Private)
+   - Chemical & Materials, Consumer Goods
+   
+   Non-Profit Sector Industries:
+   - Educational Institutions (Non-Profit), Healthcare (Non-Profit)
+   - Social Services, Arts & Culture
+   - Environmental & Conservation, International Development & Relief
+   - Advocacy & Civil Rights, Religious Organizations
+   - Research & Think Tanks, Foundations & Grantmaking
+   - Community Development
+
+CLASSIFICATION EXAMPLES:
+- Prompt injection attack → Primary: "Technical Risks", Secondary: "Security Risk", Domain: "2. Privacy & Security", Sector: "Private", Industry: "Technology & Software"
+- Facial recognition bias → Primary: "Business Risks", Secondary: "Ethical Risk", Domain: "1. Discrimination & Toxicity", Sector: "Public", Industry: "Law Enforcement & Emergency Services"
+- AI hallucination → Primary: "Technical Risks", Secondary: "Technical/Performance Risk", Domain: "3. Misinformation", Sector: "Private", Industry: "Technology & Software"
+- Job displacement → Primary: "Business Risks", Secondary: "Strategic Risk", Domain: "6. Socioeconomic & Environmental", Sector: "Private", Industry: "Manufacturing"
+- Healthcare AI misdiagnosis → Primary: "Technical Risks", Secondary: "Data Risk", Domain: "7. AI System Safety, Failures, & Limitations", Sector: "Private", Industry: "Healthcare"
+
+IMPORTANT:
+- Use only information clearly supported by the input text
+- Be specific and factual, avoid speculation
+- Classify into the most appropriate categories based on the risk's primary characteristics
+- **SECTOR AND INDUSTRY ARE MANDATORY** - Every risk must have both fields populated
+- If the text doesn't explicitly state the industry, infer it from context (e.g., "facial recognition" → likely "Technology & Software" or "Law Enforcement")
+- If truly ambiguous, default to "Technology & Software" for Private sector
+- Include at least one control if mentioned in text, otherwise leave controls array empty
+
+SCHEMA (JSON):
+{{schema}}
+
+INPUT:
+{{text}}

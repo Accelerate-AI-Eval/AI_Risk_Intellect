@@ -1,0 +1,56 @@
+# Core FastAPI and web framework
+fastapi==0.111.0
+uvicorn[standard]==0.30.0
+pydantic==2.8.2
+python-multipart>=0.0.6
+
+# Data validation and processing
+jsonschema==4.23.0
+PyYAML==6.0.2
+
+# HTTP clients and web scraping
+httpx>=0.27.0
+requests>=2.0.0
+feedparser>=6.0.11
+trafilatura>=1.9.0
+
+# Database
+SQLAlchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# Machine Learning and AI
+# NOTE: torch is pinned to the CPU-only wheel in the Dockerfile
+# (--index-url https://download.pytorch.org/whl/cpu) to avoid pulling the
+# ~2GB CUDA runtime into the Fargate image. Only local_llm.py actually loads
+# a model; the Bedrock path uses torch indirectly via transformers' tokenizer.
+transformers>=4.0.0
+huggingface_hub>=0.0.0
+torch>=2.0.0
+accelerate>=1.12.0
+boto3>=1.28.0
+# sagemaker python SDK removed: not imported anywhere. app/llm/sagemaker_llm.py
+# talks to the SageMaker runtime endpoint directly via boto3, which is all we
+# need. The full SDK pulls in pyspark/matplotlib/scipy and ~100 other deps.
+openai>=1.0.0
+
+# Document processing
+pdfminer.six>=20221105
+
+# Template engine
+Jinja2>=3.1.0
+
+# Data processing and export
+pandas>=1.5.0
+openpyxl>=3.1.0
+
+# Additional utilities
+python-dateutil>=2.8.0
+charset-normalizer>=3.0.0
+psutil>=5.9.0
+python-dotenv>=1.0.0
+
+# Taxonomy normalization (fuzzy enum coercion in app/llm/repair.py)
+rapidfuzz>=3.0.0
+
+# Retry/backoff for Bedrock throttles + fallback model switch (app/llm/bedrock_llm.py)
+tenacity>=8.2.0

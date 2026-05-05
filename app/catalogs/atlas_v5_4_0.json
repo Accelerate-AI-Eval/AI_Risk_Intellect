@@ -1,0 +1,188 @@
+{
+  "version": "v5.4.0",
+  "released": "2026-02",
+  "source": "https://github.com/mitre-atlas/atlas-data",
+  "license": "CC-BY-4.0",
+  "note": "MITRE ATLAS — Adversarial Threat Landscape for AI Systems. 16 tactics, key techniques. Public domain references curated for keyword matching.",
+  "tactics": [
+    {"id": "AML.TA0002", "name": "Reconnaissance"},
+    {"id": "AML.TA0003", "name": "Resource Development"},
+    {"id": "AML.TA0004", "name": "Initial Access"},
+    {"id": "AML.TA0005", "name": "ML Model Access"},
+    {"id": "AML.TA0006", "name": "Execution"},
+    {"id": "AML.TA0007", "name": "Persistence"},
+    {"id": "AML.TA0012", "name": "Privilege Escalation"},
+    {"id": "AML.TA0008", "name": "Defense Evasion"},
+    {"id": "AML.TA0013", "name": "Credential Access"},
+    {"id": "AML.TA0009", "name": "Discovery"},
+    {"id": "AML.TA0014", "name": "Collection"},
+    {"id": "AML.TA0001", "name": "ML Attack Staging"},
+    {"id": "AML.TA0015", "name": "Command and Control"},
+    {"id": "AML.TA0010", "name": "Exfiltration"},
+    {"id": "AML.TA0011", "name": "Impact"}
+  ],
+  "techniques": [
+    {
+      "id": "AML.T0000",
+      "name": "Search for Victim's Publicly Available Research Materials",
+      "tactic_ids": ["AML.TA0002"],
+      "keywords": ["public research", "academic paper", "preprint"]
+    },
+    {
+      "id": "AML.T0006",
+      "name": "Active Scanning",
+      "tactic_ids": ["AML.TA0002"],
+      "keywords": ["scanning", "probing", "reconnaissance scan"]
+    },
+    {
+      "id": "AML.T0010",
+      "name": "ML Supply Chain Compromise",
+      "tactic_ids": ["AML.TA0004", "AML.TA0003"],
+      "keywords": ["supply chain", "compromised model", "malicious model", "compromised dataset", "compromised library", "third party model"]
+    },
+    {
+      "id": "AML.T0011",
+      "name": "User Execution",
+      "tactic_ids": ["AML.TA0006"],
+      "keywords": ["user execution", "social engineering", "user trick"]
+    },
+    {
+      "id": "AML.T0012",
+      "name": "Valid Accounts",
+      "tactic_ids": ["AML.TA0004", "AML.TA0007"],
+      "keywords": ["stolen credentials", "valid account", "credential access"]
+    },
+    {
+      "id": "AML.T0015",
+      "name": "Evade ML Model",
+      "tactic_ids": ["AML.TA0008"],
+      "keywords": ["adversarial example", "evasion attack", "evade detection", "perturbation attack"]
+    },
+    {
+      "id": "AML.T0016",
+      "name": "Obtain Capabilities",
+      "tactic_ids": ["AML.TA0003"],
+      "keywords": ["acquire tool", "purchase capability"]
+    },
+    {
+      "id": "AML.T0017",
+      "name": "Develop Capabilities",
+      "tactic_ids": ["AML.TA0003"],
+      "keywords": ["develop attack", "build adversarial"]
+    },
+    {
+      "id": "AML.T0018",
+      "name": "Manipulate AI Model",
+      "tactic_ids": ["AML.TA0001"],
+      "keywords": ["model manipulation", "adversarial training", "model corruption"]
+    },
+    {
+      "id": "AML.T0019",
+      "name": "Publish Poisoned Datasets",
+      "tactic_ids": ["AML.TA0003"],
+      "keywords": ["poisoned dataset", "data poisoning", "compromised training data"]
+    },
+    {
+      "id": "AML.T0020",
+      "name": "Poison Training Data",
+      "tactic_ids": ["AML.TA0001"],
+      "keywords": ["training poisoning", "poison training", "label flipping", "backdoor training"]
+    },
+    {
+      "id": "AML.T0024",
+      "name": "Exfiltration via ML Inference API",
+      "tactic_ids": ["AML.TA0010"],
+      "keywords": ["model extraction", "model stealing", "inference api abuse", "extraction via api"]
+    },
+    {
+      "id": "AML.T0025",
+      "name": "Exfiltration via Cyber Means",
+      "tactic_ids": ["AML.TA0010"],
+      "keywords": ["model exfiltration", "weight theft", "model file theft"]
+    },
+    {
+      "id": "AML.T0029",
+      "name": "Denial of ML Service",
+      "tactic_ids": ["AML.TA0011"],
+      "keywords": ["denial of service", "dos attack", "resource exhaustion", "compute exhaustion", "model dos"]
+    },
+    {
+      "id": "AML.T0031",
+      "name": "Erode ML Model Integrity",
+      "tactic_ids": ["AML.TA0011"],
+      "keywords": ["model integrity", "model degradation", "performance degradation", "trust erosion"]
+    },
+    {
+      "id": "AML.T0034",
+      "name": "Cost Harvesting",
+      "tactic_ids": ["AML.TA0011"],
+      "keywords": ["cost harvesting", "wallet drain", "financial harm", "api cost attack"]
+    },
+    {
+      "id": "AML.T0040",
+      "name": "ML Model Inference API Access",
+      "tactic_ids": ["AML.TA0005"],
+      "keywords": ["inference api access", "model api", "ml endpoint"]
+    },
+    {
+      "id": "AML.T0043",
+      "name": "Craft Adversarial Data",
+      "tactic_ids": ["AML.TA0001"],
+      "keywords": ["adversarial data", "craft adversarial", "perturbation"]
+    },
+    {
+      "id": "AML.T0048",
+      "name": "External Harms",
+      "tactic_ids": ["AML.TA0011"],
+      "keywords": ["external harm", "user harm", "third party harm", "physical harm"]
+    },
+    {
+      "id": "AML.T0049",
+      "name": "Exploit Public-Facing Application",
+      "tactic_ids": ["AML.TA0004"],
+      "keywords": ["exploit application", "public facing", "rce"]
+    },
+    {
+      "id": "AML.T0051",
+      "name": "LLM Prompt Injection",
+      "tactic_ids": ["AML.TA0004"],
+      "keywords": ["prompt injection", "indirect injection", "jailbreak", "system prompt override"]
+    },
+    {
+      "id": "AML.T0053",
+      "name": "LLM Plugin Compromise",
+      "tactic_ids": ["AML.TA0004", "AML.TA0007"],
+      "keywords": ["plugin compromise", "malicious plugin", "tool poisoning"]
+    },
+    {
+      "id": "AML.T0054",
+      "name": "LLM Jailbreak",
+      "tactic_ids": ["AML.TA0008"],
+      "keywords": ["jailbreak", "safety bypass", "guardrail bypass", "alignment bypass"]
+    },
+    {
+      "id": "AML.T0055",
+      "name": "Unsecured Credentials",
+      "tactic_ids": ["AML.TA0013"],
+      "keywords": ["unsecured credentials", "exposed api key", "leaked secret", "hardcoded credential"]
+    },
+    {
+      "id": "AML.T0057",
+      "name": "LLM Data Leakage",
+      "tactic_ids": ["AML.TA0010"],
+      "keywords": ["llm data leak", "memorization", "training data extraction", "membership inference"]
+    },
+    {
+      "id": "AML.T0072",
+      "name": "Publish Poisoned AI Agent Tool",
+      "tactic_ids": ["AML.TA0003"],
+      "keywords": ["poisoned agent tool", "malicious agent tool", "compromised tool", "rag poisoning"]
+    },
+    {
+      "id": "AML.T0073",
+      "name": "Escape to Host",
+      "tactic_ids": ["AML.TA0012"],
+      "keywords": ["sandbox escape", "container escape", "host escape", "agent escape"]
+    }
+  ]
+}

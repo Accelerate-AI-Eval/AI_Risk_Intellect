@@ -1,0 +1,170 @@
+{
+  "version": "v4",
+  "source": "https://airisk.mit.edu/",
+  "license": "CC-BY-SA",
+  "note": "MIT AI Risk Repository v4 Domain Taxonomy (1,725 risks, 7 domains, 25 subdomains).",
+  "domains": [
+    {
+      "id": "1",
+      "name": "Discrimination & Toxicity",
+      "subdomains": [
+        {
+          "id": "1.1",
+          "name": "Unfair discrimination and misrepresentation",
+          "keywords": ["discrimination", "stereotype", "bias", "underrepresentation", "misrepresentation", "racial", "gender", "ethnic"]
+        },
+        {
+          "id": "1.2",
+          "name": "Exposure to toxic content",
+          "keywords": ["toxic content", "hate speech", "harassment", "abuse", "offensive", "violent content", "csam"]
+        },
+        {
+          "id": "1.3",
+          "name": "Unequal performance across groups",
+          "keywords": ["performance gap", "accuracy disparity", "demographic parity", "false positive rate", "disparate impact"]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Privacy & Security",
+      "subdomains": [
+        {
+          "id": "2.1",
+          "name": "Compromise of privacy by leaking sensitive info",
+          "keywords": ["privacy leak", "data leak", "pii", "membership inference", "reconstruction attack", "memorization"]
+        },
+        {
+          "id": "2.2",
+          "name": "AI system security vulnerabilities and attacks",
+          "keywords": ["prompt injection", "jailbreak", "adversarial example", "model extraction", "supply chain", "vulnerability", "exploit"]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Misinformation",
+      "subdomains": [
+        {
+          "id": "3.1",
+          "name": "False or misleading information",
+          "keywords": ["misinformation", "disinformation", "false information", "hallucination", "fabrication"]
+        },
+        {
+          "id": "3.2",
+          "name": "Pollution of information ecosystem and loss of consensus reality",
+          "keywords": ["deepfake", "synthetic media", "ai-generated content", "epistemic harm", "consensus"]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Malicious Actors & Misuse",
+      "subdomains": [
+        {
+          "id": "4.1",
+          "name": "Disinformation, surveillance, and influence at scale",
+          "keywords": ["surveillance", "mass disinformation", "propaganda", "influence operation", "election interference"]
+        },
+        {
+          "id": "4.2",
+          "name": "Cyberattacks, weapon development, mass harm",
+          "keywords": ["cyberattack", "malware", "phishing", "weapon", "cbrn", "biosecurity", "chemical weapon", "nuclear"]
+        },
+        {
+          "id": "4.3",
+          "name": "Fraud, scams, targeted manipulation",
+          "keywords": ["fraud", "scam", "phishing", "manipulation", "social engineering", "impersonation"]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Human-Computer Interaction",
+      "subdomains": [
+        {
+          "id": "5.1",
+          "name": "Overreliance and unsafe use",
+          "keywords": ["overreliance", "automation bias", "loss of skill", "deskilling", "uncritical acceptance"]
+        },
+        {
+          "id": "5.2",
+          "name": "Loss of human agency and autonomy",
+          "keywords": ["autonomy loss", "agency loss", "manipulation", "addiction", "engagement maximization"]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Socioeconomic & Environmental",
+      "subdomains": [
+        {
+          "id": "6.1",
+          "name": "Power centralization and unfair distribution of benefits",
+          "keywords": ["concentration", "monopoly", "inequality", "wealth concentration"]
+        },
+        {
+          "id": "6.2",
+          "name": "Increased inequality and decline in employment quality",
+          "keywords": ["job loss", "unemployment", "labor market", "wage suppression", "gig work", "automation"]
+        },
+        {
+          "id": "6.3",
+          "name": "Economic and cultural devaluation of human effort",
+          "keywords": ["devaluation", "homogenization", "cultural", "creativity loss"]
+        },
+        {
+          "id": "6.4",
+          "name": "Competitive dynamics and race to the bottom",
+          "keywords": ["arms race", "race to the bottom", "competitive pressure", "safety bypass"]
+        },
+        {
+          "id": "6.5",
+          "name": "Governance failure and rule of law erosion",
+          "keywords": ["governance failure", "regulatory capture", "rule of law", "accountability gap"]
+        },
+        {
+          "id": "6.6",
+          "name": "Environmental harm from compute and resource use",
+          "keywords": ["energy consumption", "carbon footprint", "water use", "compute resources", "environmental"]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "AI System Safety, Failures, & Limitations",
+      "subdomains": [
+        {
+          "id": "7.1",
+          "name": "AI pursuing its own goals in conflict with human goals or values",
+          "keywords": ["misalignment", "goal misgeneralization", "instrumental convergence", "reward hacking", "specification gaming"]
+        },
+        {
+          "id": "7.2",
+          "name": "AI possessing dangerous capabilities",
+          "keywords": ["dangerous capability", "deception", "manipulation", "self-replication", "self-preservation", "power-seeking"]
+        },
+        {
+          "id": "7.3",
+          "name": "Lack of capability or robustness",
+          "keywords": ["robustness gap", "distribution shift", "edge case failure", "out of distribution", "brittle"]
+        },
+        {
+          "id": "7.4",
+          "name": "Lack of transparency or interpretability",
+          "keywords": ["black box", "interpretability", "explainability", "transparency"]
+        },
+        {
+          "id": "7.5",
+          "name": "AI welfare and rights",
+          "keywords": ["ai welfare", "ai rights", "ai consciousness", "moral patient"]
+        },
+        {
+          "id": "7.6",
+          "name": "Multi-agent risks",
+          "keywords": ["multi-agent", "agent collusion", "emergent behavior", "system-level risk"]
+        }
+      ]
+    }
+  ]
+}

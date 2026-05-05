@@ -1,0 +1,8 @@
+AIR_ID,Risk_ID,Article_ID,Article_Title,Article_URL,Taxonomy,Actor,Asset,Capability,Harm,Preconditions,Severity,Likelihood,Severity_Rationale,Likelihood_Rationale,Evidence_Start,Evidence_End,Evidence_Snippet,Tags,Created_At,Evidence_Verified,Evidence_Repair
+AIR-000001,1,1,YouTube Kids app is STILL showing disturbing videos,https://www.dailymail.co.uk/sciencetech/article-5358365/YouTube-Kids-app-showing-disturbing-videos.html,unknown,youtube,children,unauthorized_access,psychological_harms,open_platform_with_fast_content_upload,3,3,"The platform has been subject to multiple controversies and has faced criticism for inappropriate content, indicating a high severity risk.","The platform has been criticized for using algorithms instead of human moderators, suggesting a high likelihood of inappropriate content being uploaded and not promptly reviewed.",0,500,"Google-owned YouTube has apologised again after more disturbing videos surfaced on its YouTube Kids app.
+
+Investigators found several unsuitable videos including one of a burning aeroplane from the cartoon Paw Patrol and footage explaining how to sharpen a knife.
+
+YouTube has been criticised for using algorithms to sieve through material rather than using human moderators to judge what might be appropriate.
+
+There have been hundreds of disturbing videos found on YouTube Kids in recent months tha","source:aiid, aiid_incident:1, aiid_report:2, taxonomy:unknown",2025-11-14T04:34:09.904783,,

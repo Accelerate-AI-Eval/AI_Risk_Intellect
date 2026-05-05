@@ -1,0 +1,45 @@
+# Copy this file to terraform.tfvars and fill in your values:
+#   cp terraform.tfvars.example terraform.tfvars
+
+aws_region    = "us-east-1"
+environment   = "dev"
+project_name  = "airisk"
+
+# Database (REQUIRED - set a strong password)
+db_password = "CHANGE_ME_to_a_strong_password"
+db_username = "airisk_admin"
+db_name     = "airisk_db"
+
+# Container image tag
+image_tag = "latest"
+
+# LLM configuration
+use_bedrock   = true
+bedrock_model = "claude-3-5-haiku"
+
+# Task sizing. Defaults (in variables.tf):
+#   web        = 0.5 vCPU / 1 GB
+#   worker     = 2 vCPU / 4 GB  (sized for agentic pipeline + validators)
+#   discovery  = 0.5 vCPU / 1 GB
+# Bump worker_memory to 8192 only if you see OOMs under the agent flags.
+# web_cpu           = 512
+# web_memory        = 1024
+# worker_cpu        = 2048
+# worker_memory     = 4096
+# discovery_cpu     = 512
+# discovery_memory  = 1024
+
+# Cost optimization
+# use_spot_for_worker = true   # Run worker on Fargate Spot (~70% savings)
+
+# Reliability (production)
+# enable_multi_az     = false  # RDS Multi-AZ for failover (doubles RDS cost)
+# enable_autoscaling  = false  # Auto-scale web (1-4) and worker (1-2)
+# web_max_count       = 4
+# worker_max_count    = 2
+
+# HTTPS (requires ACM certificate in the same region)
+# certificate_arn     = "arn:aws:acm:us-east-1:123456789012:certificate/abc-123"
+
+# Operational alerts
+# alarm_email         = "ops@example.com"

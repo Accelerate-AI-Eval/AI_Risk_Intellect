@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>AI Risk Summary</h1>
+
+<div class="layout"
+     style="display:flex; gap:1.5rem; align-items:flex-start;">
+
+  <!-- ========================= -->
+  <!-- LEFT SIDEBAR (collapsible) -->
+  <!-- ========================= -->
+  <aside style="width:280px; max-width:100%;">
+
+    <!-- Summary tile(s) -->
+    <details open style="margin-bottom:.75rem;">
+      <summary style="cursor:pointer; font-weight:600;">Summary</summary>
+      <div style="margin-top:.4rem; font-size:.95rem;">
+        <div>Total Articles: {{ summary.totals.articles }}</div>
+        <div>Total Risks: {{ summary.totals.risks }}</div>
+      </div>
+    </details>
+
+    <!-- Top primary risks -->
+    <details open style="margin-bottom:.75rem;">
+      <summary style="cursor:pointer; font-weight:600;">Top Primary Risk Categories</summary>
+      <div style="margin-top:.4rem; font-size:.95rem;">
+        <ul style="padding-left:1.1rem; margin:0;">
+          {% for risk, count in summary.top_primary_risks %}
+            <li>{{ risk }} — {{ count }}</li>
+          {% else %}
+            <li>No data yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </details>
+
+    <!-- Top secondary risks -->
+    <details open style="margin-bottom:.75rem;">
+      <summary style="cursor:pointer; font-weight:600;">Top Secondary Risk Types</summary>
+      <div style="margin-top:.4rem; font-size:.95rem;">
+        <ul style="padding-left:1.1rem; margin:0;">
+          {% for risk, count in summary.top_secondary_risks %}
+            <li>{{ risk }} — {{ count }}</li>
+          {% else %}
+            <li>No data yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </details>
+
+    <!-- Recent articles -->
+    <details open>
+      <summary style="cursor:pointer; font-weight:600;">Recent Articles</summary>
+      <div style="margin-top:.4rem; font-size:.95rem;">
+        <ul style="padding-left:1.1rem; margin:0;">
+          {% for a in articles %}
+            <li style="margin-bottom:.25rem;">
+              <a href="/dashboard/articles/{{ a.id }}">{{ a.title }}</a>
+              <small>
+                {{ a.created_at.strftime('%Y-%m-%d') if a.created_at else '' }}
+              </small>
+            </li>
+          {% else %}
+            <li>No articles yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </details>
+
+  </aside>
+
+  <!-- ========================= -->
+  <!-- RIGHT MAIN COLUMN         -->
+  <!-- ========================= -->
+  <main style="flex:1; min-width:0;">
+
+    <!-- Top control bar -->
+    <div class="controls"
+         style="display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin:.25rem 0 1rem;">
+
+      <!-- Worker controls -->
+      <button type="button"
+              hx-post="/admin/worker/start"
+              hx-target="#admin-msg"
+              hx-swap="innerHTML">
+        Worker Start
+      </button>
+
+      <button type="button"
+              hx-post="/admin/worker/stop"
+              hx-target="#admin-msg"
+              hx-swap="innerHTML">
+        Worker Stop
+      </button>
+
+      <!-- Discovery controls -->
+      <button type="button"
+              hx-post="/admin/discovery/start"
+              hx-target="#admin-msg"
+              hx-swap="innerHTML">
+        Discovery Start
+      </button>
+
+      <button type="button"
+              hx-post="/admin/discovery/stop"
+              hx-target="#admin-msg"
+              hx-swap="innerHTML">
+        Discovery Stop
+      </button>
+
+      <!-- Sandbox controls -->
+      <div style="display:flex; gap:.5rem; align-items:center; margin-left:.75rem;">
+        <form hx-post="/admin/sandbox/queue"
+              hx-target="#sandbox-status"
+              hx-swap="innerHTML"
+              style="display:inline;">
+          <button type="submit">Queue Sandbox</button>
+        </form>
+
+        <form hx-post="/admin/sandbox/run"
+              hx-target="#sandbox-status"
+              hx-swap="innerHTML"
+              style="display:inline;">
+          <button type="submit">Run Sandbox</button>
+        </form>
+
+        <form hx-post="/admin/sandbox/rerun"
+              hx-target="#sandbox-status"
+              hx-swap="innerHTML"
+              style="display:inline;">
+          <button type="submit">Re-Run Sandbox</button>
+        </form>
+      </div>
+
+      <!-- Enqueue-by-URL -->
+      <form hx-post="/jobs/enqueue"
+            hx-target="#admin-msg"
+            hx-swap="innerHTML"
+            hx-on::after-request="htmx.trigger('#jobs-filters','submit')"
+            style="display:flex; gap:.5rem; align-items:center; margin-left:auto;">
+        <input type="url"
+               name="url"
+               placeholder="https://example.com/article"
+               required
+               style="min-width:22rem;">
+        <button type="submit">Enqueue</button>
+      </form>
+    </div>
+
+    <div id="admin-msg" style="margin:6px 0; font-size:0.95rem;"></div>
+    <div id="sandbox-status" style="margin:6px 0; font-size:0.95rem;"></div>
+
+    <!-- Jobs filters + table -->
+    <h2>Jobs</h2>
+
+    <form id="jobs-filters"
+          hx-get="/dashboard/jobs/partial"
+          hx-target="#job-rows"
+          hx-swap="innerHTML"
+          hx-include="#jobs-filters"
+          style="display:flex; gap:.5rem; align-items:center; margin:.5rem 0;">
+      <label>Status:
+        <select name="status">
+          <option value="">all</option>
+          <option value="pending">pending</option>
+          <option value="running">running</option>
+          <option value="done">done</option>
+          <option value="error">error</option>
+          <option value="skipped">skipped</option>
+        </select>
+      </label>
+
+      <label>Kind:
+        <select name="kind">
+          <option value="">all</option>
+          <option value="ingest">ingest</option>
+          <option value="reextract">reextract</option>
+          <option value="aiid">aiid</option>
+        </select>
+      </label>
+
+      <label>Source:
+        <select name="source">
+          <option value="">all</option>
+          <option value="manual">manual</option>
+          <option value="sandbox">sandbox</option>
+          <option value="auto">auto</option>
+        </select>
+      </label>
+
+      <label>Order:
+        <select name="order">
+          <option value="desc" selected>newest ID on top</option>
+          <option value="asc">oldest ID on top</option>
+        </select>
+      </label>
+
+      <label>Limit:
+        <input type="number" name="limit" min="10" max="200" value="50">
+      </label>
+
+      <input type="hidden" name="offset" value="0">
+      <button type="submit">Apply</button>
+    </form>
+
+    <div style="max-height:60vh; overflow:auto; border:1px solid #ddd; border-radius:6px;">
+      <table>
+        <thead>
+          <tr>
+            <th class="nums">#</th>
+            <th>ID</th>
+            <th>Status</th>
+            <th>Kind</th>
+            <th>Source</th>
+            <th>URL</th>
+            <th>AIID</th>
+            <th>Tries</th>
+            <th>Updated</th>
+            <th>Error</th>
+          </tr>
+        </thead>
+        <tbody id="job-rows"
+               hx-get="/dashboard/jobs/partial?order=desc&limit=50&offset=0"
+               hx-trigger="load, every 3s"
+               hx-swap="innerHTML"
+               hx-include="#jobs-filters">
+          <tr><td colspan="10">Loading automation queue…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Data Management</h2>
+    <p style="max-width:40rem;">
+      Manage AIID CSV files, optional database backups, import incidents,
+      export risks, or reset the database.
+    </p>
+
+    <!-- ========== AIID CSV INPUTS ========== -->
+    <h3>AIID CSV Files</h3>
+    <p style="max-width:40rem;">
+      Select <code>incidents.csv</code> and <code>reports.csv</code>.
+      These will be processed when you click
+      <strong>Import AIID Incident Database</strong>.
+    </p>
+
+    <form id="data-management-form"
+          hx-target="#data-status"
+          hx-swap="innerHTML"
+          enctype="multipart/form-data"
+          hx-encoding="multipart/form-data"
+          style="display:flex; flex-direction:column; gap:.75rem; max-width:350px;">
+
+      <label>
+        Incidents CSV:
+        <input type="file" name="incidents_file" accept=".csv">
+      </label>
+
+      <label>
+        Reports CSV:
+        <input type="file" name="reports_file" accept=".csv">
+      </label>
+
+      <!-- ========== DB BACKUP INPUT ========== -->
+      <h3 style="margin-top:1.25rem;">Database Backup</h3>
+      <p style="max-width:40rem;">
+        Select a database backup file (<code>.db</code>, <code>.sqlite</code>, or compressed).
+        This will be used only if you click <strong>Restore Database Backup</strong>.
+      </p>
+
+      <label>
+        Backup file:
+        <input type="file" name="backup_file" accept=".db,.sqlite,.zip,.gz">
+      </label>
+
+      <!-- ========== ACTION BUTTONS ========== -->
+      <div style="display:flex; gap:.75rem; margin-top:1rem;">
+
+        <!-- Import AIID Incident Database -->
+        <button hx-post="/import/aiid"
+            hx-include="#data-management-form">
+          Import AIID Incident Database
+        </button>
+
+        <!-- Export risks -->
+        <button type="button"
+                onclick="window.location='/export/risks.xlsx'">
+          Export Risks (Excel)
+        </button>
+
+        <!-- Reset DB -->
+        <button 
+          hx-post="/db/reset"
+          hx-confirm="This will reset the database. Continue?"
+          hx-vals='{"confirm":"RESET"}'
+      >
+          Reset Database
+      </button>
+      </div>
+    </form>
+
+    <div id="data-status" style="font-size:.95rem; margin-top:.75rem;"></div>
+{% endblock %}

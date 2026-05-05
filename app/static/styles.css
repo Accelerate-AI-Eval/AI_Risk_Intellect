@@ -1,0 +1,55 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 2rem;
+  background: #fafafa;
+  color: #333;
+}
+nav {
+  margin-bottom: 1rem;
+}
+nav a {
+  margin-right: 1rem;
+  text-decoration: none;
+  color: #0070f3;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+h1, h2 {
+  margin-top: 1.5rem;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+table, th, td {
+  border: 1px solid #ddd;
+}
+th, td {
+  padding: 0.5rem;
+  text-align: left;
+}
+.summary div {
+  display: inline-block;
+  margin-right: 1rem;
+  font-weight: bold;
+}
+
+.pill {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 0.8rem;
+  background: #eee;
+  border-radius: 999px;
+}
+
+.meta-table th {
+  text-align: left;
+  padding-right: 12px;
+  color: #444;
+  font-weight: 600;
+  vertical-align: top;
+}
+.meta-table td {
+  padding: 4px 0;
+}

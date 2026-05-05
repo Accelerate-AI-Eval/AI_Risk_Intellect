@@ -1,0 +1,8 @@
+AIR_ID,Risk_ID,Article_ID,Article_Title,Article_URL,Taxonomy,Actor,Asset,Capability,Harm,Preconditions,Severity,Likelihood,Severity_Rationale,Likelihood_Rationale,Evidence_Start,Evidence_End,Evidence_Snippet,Tags,Created_At,Evidence_Verified,Evidence_Repair
+AIR-000001,1,1,mirror:https://openai.com/global-affairs/openai-s-comment-to-ntia-on-open-models,https://openai.com/global-affairs/openai-s-comment-to-ntia-on-open-models,data_leakage_privacy,platform,"user data, operational details",data leakage,"privacy violation, identity theft",users' data is improperly secured or shared with unauthorized parties,3,3,"The risk involves potential data leakage and privacy harms, which can have significant impact on user trust and data security.","Given the nature of the evidence, it suggests a medium likelihood of such risks occurring due to common vulnerabilities in systems.",4848,4968,"com/safety/)
+*   [Security & Privacy](http://openai.com/security-and-privacy/)
+*   [Trust & Transparency](http://openai.",owasp:OWASP-LLM-02,2025-10-17T17:28:55.515433,True,
+AIR-000002,2,2,mirror:https://openai.com/global-affairs/letter-to-governments-on-ai-safety,https://openai.com/global-affairs/letter-to-governments-on-ai-safety,data_leakage_privacy,OpenAI,model,poisoning,misalignment,vulnerabilities in their systems,3,3,"The risk involves potential data leakage and privacy harms, which can have significant impact on user trust and data security.","Given the nature of the evidence, it suggests a medium likelihood of such risks occurring due to common vulnerabilities in systems.",1587,1707,"com/safety/)
+    *   [Security & Privacy](http://openai.com/security-and-privacy/)
+
+*   [For Business](http://openai.com",owasp:OWASP-LLM-02,2025-10-17T17:40:30.189990,True,

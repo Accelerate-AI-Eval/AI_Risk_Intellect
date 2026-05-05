@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "released": "2024-05",
+  "source": "https://oecd.ai/en/incidents-methodology",
+  "license": "CC-BY-4.0 (OECD)",
+  "note": "OECD AI Incidents Monitor harm taxonomy. Definitions from 'Defining AI incidents and related terms' (May 2024).",
+  "incident_vs_hazard": {
+    "incident": {
+      "definition": "An event where the development or use of an AI system results in actual harm.",
+      "indicators": ["killed", "injured", "fatality", "death", "deceased", "lawsuit filed", "fined", "convicted", "leaked", "breached", "exfiltrated", "discriminated", "fired", "terminated", "harmed", "damaged"]
+    },
+    "hazard": {
+      "definition": "An event where the development or use of an AI system is potentially harmful but actual harm has not (yet) occurred.",
+      "indicators": ["could", "may", "potential", "risk of", "vulnerability", "weakness", "could lead to", "may result in", "warning", "demonstrated risk"]
+    }
+  },
+  "harm_categories": [
+    {
+      "id": "a",
+      "name": "Health & Bodily Harm",
+      "definition": "Injury or harm to the health of a person or groups of people.",
+      "keywords": ["injury", "death", "fatality", "killed", "hospitalized", "physical harm", "bodily harm", "wounded", "medical", "patient harm", "diagnosis error", "mental health"]
+    },
+    {
+      "id": "b",
+      "name": "Critical Infrastructure",
+      "definition": "Disruption of the management and operation of critical infrastructure.",
+      "keywords": ["critical infrastructure", "power grid", "water supply", "telecom", "financial system outage", "hospital system", "transportation system", "election system", "emergency services"]
+    },
+    {
+      "id": "c",
+      "name": "Human Rights & Legal Violations",
+      "definition": "Violations of human rights or breach of obligations under applicable law (fundamental, labour, IP rights).",
+      "keywords": ["discrimination", "human rights", "civil rights", "due process", "wrongful arrest", "wrongful termination", "labor violation", "copyright infringement", "intellectual property", "privacy violation", "gdpr violation", "consumer protection"]
+    },
+    {
+      "id": "d",
+      "name": "Property, Community, or Environment",
+      "definition": "Harm to property, communities, or the environment.",
+      "keywords": ["property damage", "vehicle damage", "financial loss", "monetary loss", "community harm", "environmental harm", "ecological", "pollution", "carbon emissions", "energy consumption", "displacement"]
+    }
+  ]
+}

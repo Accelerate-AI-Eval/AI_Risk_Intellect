@@ -1,0 +1,29 @@
+AIR_ID,Risk_ID,Article_ID,Article_Title,Article_URL,Taxonomy,Actor,Asset,Capability,Harm,Preconditions,Severity,Likelihood,Severity_Rationale,Likelihood_Rationale,Evidence_Start,Evidence_End,Evidence_Snippet,Tags,Created_At,Evidence_Verified,Evidence_Repair
+AIR-000001,1,1,[2510.12691] DiffEM: Learning from Corrupted Data with Diffusion Models via Expectation Maximization,https://arxiv.org/abs/2510.12691,model_misuse_prompt_injection,Diffusion models,high-dimensional inverse problems,generative priors,learning them when only corrupted or noisy observations are available remains challenging,only corrupted or noisy observations are available,5,5,,,0,386,"Computer Science > Machine Learning
+[Submitted on 14 Oct 2025]
+Title:DiffEM: Learning from Corrupted Data with Diffusion Models via Expectation Maximization
+View PDF HTML (experimental)Abstract:Diffusion models have emerged as powerful generative priors for high-dimensional inverse problems, yet learning them when only corrupted or noisy observations are available remains challenging",owasp:OWASP-LLM-01,2025-10-16T04:45:13.040522,,
+AIR-000002,2,2,mirror:https://openai.com/index/openai-lp,https://openai.com/index/openai-lp,model_misuse_prompt_injection,unspecified,unspecified,unspecified,potential harm not specified,unspecified,3,5,,,1630,1750,"com/safety/)
+    *   [Security & Privacy](http://openai.com/security-and-privacy/)
+
+*   [For Business](http://openai.com",owasp:OWASP-LLM-01,2025-10-16T04:46:06.259301,,
+AIR-000003,3,3,mirror:https://openai.com/global-affairs/accelerating-ai-uptake-in-europe,https://openai.com/global-affairs/accelerating-ai-uptake-in-europe,model_misuse_prompt_injection,OpenAI and Allied for Startups,Hacktivate AI report,AI adoption,unrealistic expectations,limited access to AI technologies,5,5,,,0,240,"Title: Accelerating AI adoption in Europe
+
+URL Source: http://openai.com/global-affairs/accelerating-ai-uptake-in-europe
+
+Markdown Content:
+OpenAI and Allied for Startups today announced the release of the[Hacktivate AI report⁠(opens in a n",owasp:OWASP-LLM-01,2025-10-16T04:46:56.379428,,
+AIR-000004,4,4,mirror:https://openai.com/index/openai-safety-update,https://openai.com/index/openai-safety-update,model_misuse_prompt_injection,OpenAI,safety,safety,safety measures,from the outset,5,5,,,0,240,"Title: OpenAI safety practices
+
+URL Source: http://openai.com/index/openai-safety-update
+
+Markdown Content:
+We are proud to build and release models that are industry-leading on both capabilities and safety.
+
+More than a hundred million use",owasp:OWASP-LLM-01,2025-10-16T04:47:47.369846,,
+AIR-000005,5,5,[2510.12312] Deep SPI: Safe Policy Improvement via World Models,https://arxiv.org/abs/2510.12312,data_leakage_privacy,unspecified,unspecified,unspecified,potential harm not specified,unspecified,5,5,,,0,319,"Computer Science > Machine Learning
+[Submitted on 14 Oct 2025]
+Title:Deep SPI: Safe Policy Improvement via World Models
+View PDF HTML (experimental)Abstract:Safe policy improvement (SPI) offers theoretical control over policy updates, yet existing guarantees largely concern offline, tabular reinforcement learning (RL)",owasp:OWASP-LLM-02,2025-10-16T04:48:38.386595,,
+AIR-000006,6,6,[2509.22416] One Prompt Fits All: Universal Graph Adaptation for Pretrained Models,https://arxiv.org/abs/2509.22416,data_leakage_privacy,Pretrained models,Input graph,Unleashing the capability of pretrained models,Preserving the input graph,Representation-level prompts effectively function as fine-tuning a simple downstream classifier,5,5,,,2849,3004,"Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy",owasp:OWASP-LLM-02,2025-10-16T04:49:29.435091,,
+AIR-000007,7,8,"[2510.11942] On efficiently computable functions, deep networks and sparse compositionality",https://arxiv.org/abs/2510.11942,data_leakage_privacy,researcher,neural approximants and deep networks,discretization and emulation,loss of precision and performance,efficient Turing computability at fixed input/output precision,3,2,"The evidence suggests a high level of trust and acceptance of the system's values by users, reducing the likelihood of malicious actions.","The context implies a positive environment where users are likely to adhere to the system's values, thus decreasing the probability of malicious activities.",2019,2174,"Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy",owasp:OWASP-LLM-02,2025-11-14T03:17:30.706421,True,

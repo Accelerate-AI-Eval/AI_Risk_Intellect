@@ -1,0 +1,57 @@
+{% set total = total if total is defined else jobs|length %}
+{% set order = order if order is defined else 'desc' %}
+{% set offset = offset if offset is defined else 0 %}
+
+{% for j in jobs %}
+  {% if order == 'desc' %}
+    {% set pos = total - offset - loop.index0 %}
+  {% else %}
+    {% set pos = offset + loop.index0 + 1 %}
+  {% endif %}
+  <tr>
+    <td class="nums">{{ pos }}</td>
+
+    <!-- ID -->
+    <td>{{ j.id }}</td>
+
+    <!-- Status pill -->
+    <td><span class="pill {{ j.status }}">{{ j.status }}</span></td>
+
+    <!-- Kind -->
+    <td>{{ j.kind or 'ingest' }}</td>
+
+    <!-- Source -->
+    <td>{{ j.source or '' }}</td>
+
+    <!-- URL -->
+    <td style="max-width:20rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+      {% if j.url %}
+        <a href="{{ j.url }}" target="_blank" rel="noopener">{{ j.url }}</a>
+      {% else %}
+        —
+      {% endif %}
+    </td>
+
+    <!-- AIID Context -->
+    <td>
+      {% if j.aiid_context %}
+        ✓
+      {% else %}
+        —
+      {% endif %}
+    </td>
+
+    <!-- Tries -->
+    <td>{{ j.tries or 0 }}</td>
+
+    <!-- Updated -->
+    <td>{{ j.updated_at.isoformat() if j.updated_at else '' }}</td>
+
+    <!-- Error -->
+    <td style="max-width: 28rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+      {{ j.last_error or '' }}
+    </td>
+  </tr>
+{% else %}
+  <tr><td colspan="10" style="text-align:center; color:#888;">No jobs</td></tr>
+{% endfor %}

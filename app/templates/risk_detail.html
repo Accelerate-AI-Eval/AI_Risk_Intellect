@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ risk_title }} • {{ primary_risk }}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    .meta{color:#555;font-size:.95rem}.box{border:1px solid #ddd;padding:12px;border-radius:6px;margin:12px 0}
+    .pill{display:inline-block;padding:4px 12px;border:1px solid #ccc;border-radius:999px;margin-right:6px;font-size:0.9em}
+    .evidence{white-space:pre-wrap}
+    .muted{color:#777}
+    mark { background: yellow; font-weight: bold; }
+    .risk-header { background: #f8f9fa; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+    .categorization { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+    .pill-primary { background-color: #e3f2fd; border-color: #2196f3; color: #1976d2; }
+    .pill-secondary { background-color: #f3e5f5; border-color: #9c27b0; color: #7b1fa2; }
+    .pill-industry { background-color: #e8f5e8; border-color: #4caf50; color: #388e3c; }
+    .pill-intent { background-color: #fff3e0; border-color: #ff9800; color: #f57c00; }
+    .accuracy-bar { width: 100px; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+    .accuracy-fill { height: 100%; background: #4caf50; transition: width 0.3s; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) { .field-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="risk-header">
+    <h1>{{ risk_id }} — {{ risk_title }}</h1>
+    <p class="meta">
+      Article: <a href="{{ article.url }}" target="_blank" rel="noopener">{{ article.title or article.url }}</a>
+      · Extracted {{ e.created_at.strftime('%Y-%m-%d %H:%M') if e.created_at else '' }}
+    </p>
+    <p><a href="/dashboard/risks">&larr; Back to Risks</a></p>
+    
+    <div class="categorization">
+      <span class="pill pill-primary">{{ primary_risk }}</span>
+      <span class="pill pill-secondary">{{ secondary_risk }}</span>
+      <span class="pill pill-industry">{{ industry }}</span>
+      <span class="pill pill-intent">{{ intent }}</span>
+    </div>
+  </div>
+
+  <section class="box">
+    <h3>Risk Overview</h3>
+    <p><strong>Description:</strong> {{ description }}</p>
+    <p><strong>Executive Summary:</strong> {{ executive_summary }}</p>
+    <p><strong>Risk Type:</strong> {{ risk_type_detected }}</p>
+  </section>
+
+  <div class="field-grid">
+    <section class="box">
+      <h3>Technical Details</h3>
+      <p><strong>Technical Description:</strong><br>{{ technical_description }}</p>
+      <p><strong>Attack Vector:</strong><br>{{ attack_vector }}</p>
+      <p><strong>Observable Indicators:</strong><br>{{ observable_indicators }}</p>
+    </section>
+
+    <section class="box">
+      <h3>Detection & Evidence</h3>
+      <p><strong>Data to Identify Risk:</strong><br>{{ data_to_identify_risk }}</p>
+      <p><strong>Evidence Sources:</strong><br>{{ evidence_sources }}</p>
+      <p><strong>Timing:</strong> {{ timing }}</p>
+    </section>
+  </div>
+
+  <section class="box">
+    <h3>Quality Metrics</h3>
+    <div style="display: flex; gap: 24px; align-items: center;">
+      <div>
+        <strong>Technical Accuracy:</strong> {{ "%.1f"|format(tech_accuracy * 100) }}%
+        <div class="accuracy-bar">
+          <div class="accuracy-fill" style="width: {{ tech_accuracy * 100 }}%"></div>
+        </div>
+      </div>
+      <div>
+        <strong>Validation Score:</strong> {{ "%.1f"|format(validation_score * 100) }}%
+        <div class="accuracy-bar">
+          <div class="accuracy-fill" style="width: {{ validation_score * 100 }}%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h3>Evidence from Article</h3>
+    <p class="muted">First 500 characters from source article:</p>
+    <pre class="evidence">{{ snippet }}</pre>
+  </section>
+
+  <section class="box">
+    <h3>Full Extracted JSON</h3>
+    {% if payload %}
+    <pre class="muted">{{ payload | tojson(indent=2) }}</pre>
+    {% else %}
+    <pre class="muted text-muted">No payload data available.</pre>
+    {% endif %}
+  </section>
+
+  <footer class="muted">
+    <small>Extraction ID {{ e.id }} • Article ID {{ article.id }} • Enhanced by {{ e.last_enhanced_by or "System" }}</small>
+  </footer>
+</body>
+</html>
