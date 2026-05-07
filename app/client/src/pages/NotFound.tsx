@@ -1,24 +1,30 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { isAuthenticated } from "@/lib/auth";
+import pageNotFoundImg from "@/assets/images/pageNotFound.svg";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
+export default function PageNotFound() {
+  const homePath = isAuthenticated() ? "/dashboard" : "/login";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
+    <div
+      style={{
+        minHeight: "100dvh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "2em",
+        textAlign: "center",
+        gap: "1em",
+      }}
+    >
+      <img src={pageNotFoundImg} alt="Page not found" width={320} height={214} />
+      <p style={{ margin: 0, fontSize: "1.1em", fontWeight: 600 }}>
+        Page not found
+      </p>
+      <Link to={homePath} style={{ color: "var(--main-auth-button-color, #2563eb)" }}>
+        {isAuthenticated() ? "Back to dashboard" : "Back to sign in"}
+      </Link>
     </div>
   );
-};
-
-export default NotFound;
+}

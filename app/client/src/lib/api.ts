@@ -104,7 +104,17 @@ export interface Article {
   risks_count?: number;
 }
 
+export interface LoginResponse {
+  ok: boolean;
+  email: string;
+}
+
 // API Functions
+export const loginUser = async (email: string, password: string): Promise<LoginResponse> => {
+  const { data } = await api.post("/api/auth/login", { email, password });
+  return data;
+};
+
 export const fetchDashboardSummary = async (): Promise<DashboardSummary> => {
   const { data } = await api.get("/dashboard/summary");
   return data;

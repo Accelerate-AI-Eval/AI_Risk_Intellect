@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 import json
 import logging
+import os
 
 from app.db import get_db
 from app.models import Article, Extraction, Risk, Tag, Job
@@ -424,8 +425,9 @@ def industry_distribution(db: Session = Depends(get_db)):
 
 @router.get("/dashboard", include_in_schema=False)
 def dashboard_redirect():
-    """Redirect legacy Jinja2 dashboard to the React admin page."""
-    return RedirectResponse(url="http://localhost:5173/admin", status_code=302)
+    """Redirect legacy book-marked /dashboard on the API host to the React SPA."""
+    origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5175").rstrip("/")
+    return RedirectResponse(url=f"{origin}/dashboard", status_code=302)
 
 @router.get("/dashboard/risks/{risk_id}", include_in_schema=False)
 def dashboard_risk_detail(risk_id: int, request: Request, db: Session = Depends(get_db)):

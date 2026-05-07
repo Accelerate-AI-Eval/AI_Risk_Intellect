@@ -18,7 +18,7 @@ from pathlib import Path
 # --- Import startup + migrations ---------------------------------------------
 from app.startup import run_startup_migrations, Base, engine
 from app.db import get_db
-from app.routes import ingest_routes, dashboard_routes, admin_routes, job_routes, analytics_routes, aiid_job_routes
+from app.routes import ingest_routes, dashboard_routes, admin_routes, job_routes, analytics_routes, aiid_job_routes, auth_routes
 from app.routes.review_routes import router as review_routes
 from app.exports.export_routes import router as export_routes
 from app.admin_tools import admin_tools
@@ -109,6 +109,7 @@ app.include_router(admin_routes.router)
 app.include_router(job_routes.router, prefix="/api")
 app.include_router(aiid_job_routes.router, prefix="/api")
 app.include_router(analytics_routes.router, prefix="/api/analytics")
+app.include_router(auth_routes.router)
 app.include_router(export_routes)
 app.include_router(review_routes)
 
